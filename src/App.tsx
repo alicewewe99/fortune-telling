@@ -8,6 +8,8 @@ import { TarotPanel } from './components/TarotPanel';
 import { RomanceAngelPanel } from './components/RomanceAngelPanel';
 import { RainbowCardPanel } from './components/RainbowCardPanel';
 import { HistoryDrawer } from './components/HistoryDrawer';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { DivinationMode, HistoryEntry } from './data/types';
 
 const HISTORY_KEY = 'warm-retro-oracle-history-v1';
@@ -25,6 +27,7 @@ export default function App() {
   const [mode, setMode] = useState<DivinationMode>('iching');
   const [toast, setToast] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>(() => {
     try {
       const raw = localStorage.getItem(HISTORY_KEY);
@@ -87,8 +90,9 @@ export default function App() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-2">
-        {/* Compact utility bar for reading journal */}
-        <div className="flex justify-end mb-1">
+        {/* Compact utility bar for PWA install and reading journal */}
+        <div className="flex flex-wrap items-center justify-end gap-2.5 mb-2">
+          <PWAInstallButton />
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
@@ -102,10 +106,28 @@ export default function App() {
           </button>
         </div>
 
-        {/* Hero / Mascot Header */}
+        {/* Hero / Gouache Chipmunk Illustration Header */}
         <header className="text-center mb-7">
-          <div className="inline-block relative animate-float mb-2">
-            <MascotSvg />
+          <div className="inline-block relative animate-float mb-3">
+            {heroImgFailed ? (
+              <MascotSvg />
+            ) : (
+              <div
+                className="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-[28px] border-[3px] border-cocoa overflow-hidden bg-cream"
+                style={{
+                  boxShadow:
+                    '0 6px 0 #4A3222, 0 0 34px 8px rgba(233, 196, 106, 0.35)',
+                }}
+              >
+                <img
+                  src="/src/assets/images/chipmunk_crystal_ball_1798270390589.jpg"
+                  alt="花栗鼠摸著發光水晶球的水粉童話插畫"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroImgFailed(true)}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-cocoa tracking-wide mb-2 font-serif">
             溫暖復古・占卜屋
@@ -187,6 +209,9 @@ export default function App() {
           {toast}
         </div>
       )}
+
+      {/* Offline Mode Indicator */}
+      <OfflineIndicator />
 
       {/* Local Reading Journal Drawer */}
       <HistoryDrawer
