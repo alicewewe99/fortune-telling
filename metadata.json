@@ -1,0 +1,6 @@
+{
+  "name": "小栗鼠的復古占卜屋",
+  "description": "結合易經三套獨立起卦系統、一週運勢占卜、東港鎮海宮六十甲子靈籤、78張塔羅牌、44張浪漫天使指引卡與245張彩虹指引卡的溫暖復古占卜應用。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

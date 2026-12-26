@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf3e3;
+  --color-cream-soft: #fffbf0;
+  --color-parchment: #f3e5c8;
+  --color-parchment-deep: #e8d2a6;
+  --color-cocoa: #4a3222;
+  --color-cocoa-light: #6e4b35;
+  --color-brick: #c8553d;
+  --color-brick-light: #e07a5f;
+  --color-vermilion: #a93226;
+  --color-vermilion-soft: #fdf2f0;
+  --color-forest: #3a5a40;
+  --color-forest-light: #588157;
+  --color-gold: #e9c46a;
+  --color-gold-deep: #d4a339;
+  --color-rose-dust: #d98296;
+  --color-rose-soft: #fceef2;
+  --font-maru: "Zen Maru Gothic", system-ui, sans-serif;
+  --font-serif: "Noto Serif TC", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #faf3e3;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(233, 196, 106, 0.24) 0%, transparent 45%),
+      radial-gradient(circle at 88% 12%, rgba(200, 85, 61, 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 50% 92%, rgba(58, 90, 64, 0.14) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
+    color: #4a3222;
+    font-family: "Zen Maru Gothic", system-ui, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+}
+
+/* Storybook elevated card */
+.storybook-card {
+  background-color: #fffbf0;
+  border: 3px solid #4a3222;
+  border-radius: 26px;
+  box-shadow: 0 6px 0 #4a3222, 0 12px 24px rgba(74, 50, 34, 0.1);
+  position: relative;
+}
+
+/* Tactile button */
+.storybook-btn {
+  border: 2.5px solid #4a3222;
+  border-radius: 18px;
+  box-shadow: 0 4px 0 #4a3222;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.15s ease,
+    color 0.15s ease;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.storybook-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #4a3222;
+}
+
+.storybook-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #4a3222;
+}
+
+.storybook-btn:focus-visible {
+  outline: 3px solid #d4a339;
+  outline-offset: 2px;
+}
+
+.storybook-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.storybook-input {
+  background-color: #faf3e3;
+  border: 2.5px solid #4a3222;
+  border-radius: 14px;
+  color: #4a3222;
+  transition: box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.storybook-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(233, 196, 106, 0.45);
+}
+
+.warm-glow {
+  box-shadow: 0 4px 0 #4a3222, 0 0 28px 6px rgba(233, 196, 106, 0.38);
+}
+
+/* Traditional Taiwanese temple oracle poem slip paper */
+.temple-slip {
+  background-color: #f6ead1;
+  background-image:
+    linear-gradient(180deg, rgba(255, 250, 238, 0.65) 0%, rgba(242, 224, 186, 0.55) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.08'/%3E%3C/svg%3E");
+  border: 3px solid #9e2a2b;
+  box-shadow:
+    inset 0 0 0 6px #f6ead1,
+    inset 0 0 0 8px #c44536,
+    0 10px 26px rgba(74, 50, 34, 0.18);
+  position: relative;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.22em;
+}
+
+.temple-seal {
+  border: 2.5px solid #a93226;
+  color: #a93226;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  background: rgba(169, 50, 38, 0.06);
+  transform: rotate(-4deg);
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(1.5deg); }
+}
+.animate-float {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+@keyframes tubeShake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  15% { transform: rotate(-10deg) translateY(-4px); }
+  30% { transform: rotate(10deg) translateY(-8px); }
+  45% { transform: rotate(-8deg) translateY(-3px); }
+  60% { transform: rotate(8deg) translateY(-7px); }
+  75% { transform: rotate(-5deg) translateY(-2px); }
+  90% { transform: rotate(4deg) translateY(-4px); }
+}
+.animate-tube-shake {
+  animation: tubeShake 0.65s ease-in-out infinite;
+}
+
+@keyframes slipRise {
+  0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-slip-rise {
+  animation: slipRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardReveal {
+  0% { opacity: 0; transform: perspective(900px) rotateY(-85deg) scale(0.92); }
+  60% { opacity: 1; transform: perspective(900px) rotateY(8deg) scale(1.02); }
+  100% { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
+}
+.animate-card-reveal {
+  animation: cardReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes moonBlockBounce {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0.4; }
+  50% { transform: translateY(0px) rotate(180deg); opacity: 1; }
+  75% { transform: translateY(-8px) rotate(240deg); }
+  100% { transform: translateY(0px) rotate(360deg); }
+}
+.animate-block-toss {
+  animation: moonBlockBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-tube-shake,
+  .animate-slip-rise,
+  .animate-card-reveal,
+  .animate-block-toss {
+    animation: none !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #faf3e3; }
+::-webkit-scrollbar-thumb {
+  background: #d4a339;
+  border: 2px solid #4a3222;
+  border-radius: 10px;
+}

@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小栗鼠的復古易經占卜屋</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入繁體中文圓體與繪本感字型 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF3E3',
+                        parchment: '#F3E5C8',
+                        cocoa: '#4A3222',
+                        cocoaLight: '#6E4B35',
+                        brick: '#C8553D',
+                        brickLight: '#E07A5F',
+                        forest: '#3A5A40',
+                        forestLight: '#588157',
+                        gold: '#E9C46A',
+                        goldDeep: '#D4A339',
+                    },
+                    fontFamily: {
+                        maru: ['"Zen Maru Gothic"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 水彩紙張顆粒質感背景 */
+        body {
+            background-color: #FAF3E3;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(233, 196, 106, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(200, 85, 61, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(58, 90, 64, 0.15) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+            color: #4A3222;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 粗咖啡色繪本描邊與立體紙卡陰影 */
+        .storybook-card {
+            background-color: #FFFBF0;
+            border: 3px solid #4A3222;
+            border-radius: 28px;
+            box-shadow: 0 6px 0 #4A3222, 0 12px 24px rgba(74, 50, 34, 0.12);
+            position: relative;
+        }
+
+        .storybook-btn {
+            border: 3px solid #4A3222;
+            border-radius: 20px;
+            box-shadow: 0 4px 0 #4A3222;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-weight: 700;
+        }
+
+        .storybook-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #4A3222;
+        }
+
+        .storybook-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #4A3222;
+        }
+
+        .storybook-input {
+            background-color: #FAF3E3;
+            border: 2.5px solid #4A3222;
+            border-radius: 16px;
+            color: #4A3222;
+            transition: all 0.2s ease;
+        }
+
+        .storybook-input:focus {
+            outline: none;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(233, 196, 106, 0.5);
+        }
+
+        /* 標籤頁啟用狀態 */
+        .tab-active {
+            background-color: #C8553D !important;
+            color: #FFFBF0 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #4A3222 !important;
+        }
+
+        /* 類別按鈕啟用狀態 */
+        .cat-active {
+            background-color: #3A5A40 !important;
+            color: #FFFBF0 !important;
+            border-color: #4A3222 !important;
+        }
+
+        /* 浮動動畫 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* 銅錢翻轉動畫 */
+        @keyframes coinSpin {
+            0% { transform: rotateY(0deg) scale(1); }
+            50% { transform: rotateY(540deg) scale(1.2); }
+            100% { transform: rotateY(1080deg) scale(1); }
+        }
+        .coin-spin {
+            animation: coinSpin 0.6s ease-out;
+        }
+
+        /* 暖光氛圍光斑 */
+        .warm-glow {
+            box-shadow: 0 0 40px 10px rgba(233, 196, 106, 0.35);
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #FAF3E3; }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A339;
+            border: 2px solid #4A3222;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- 頂部夢幻節慶裝飾旗幟 -->
+    <div class="w-full overflow-hidden flex justify-center gap-3 py-2 pointer-events-none opacity-90">
+        <span class="inline-block w-4 h-4 rounded-full bg-gold border-2 border-cocoa"></span>
+        <span class="inline-block w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[16px] border-t-brick"></span>
+        <span class="inline-block w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[16px] border-t-forest"></span>
+        <span class="inline-block w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[16px] border-t-gold"></span>
+        <span class="inline-block w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[16px] border-t-brick"></span>
+        <span class="inline-block w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[16px] border-t-forest"></span>
+        <span class="inline-block w-4 h-4 rounded-full bg-gold border-2 border-cocoa"></span>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-2">
+        
+        <!-- 標題與 Q 版療癒占卜師插畫 -->
+        <header class="text-center mb-8 relative">
+            <div class="inline-block relative animate-float mb-2">
+                <!-- Q版療癒占卜師 SVG (大頭、圓臉、紅潤腮紅、粗咖啡描邊、森林綠斗篷) -->
+                <svg width="130" height="120" viewBox="0 0 130 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto drop-shadow-md">
+                    <!-- 溫暖光環 -->
+                    <circle cx="65" cy="58" r="46" fill="#E9C46A" fill-opacity="0.35"/>
+                    <!-- 斗篷身體 -->
+                    <path d="M36 92 C36 76, 94 76, 94 92 L98 110 C98 114, 32 114, 32 110 Z" fill="#3A5A40" stroke="#4A3222" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- 領口金色蝴蝶結 -->
+                    <path d="M56 83 L74 83 L65 92 Z" fill="#E9C46A" stroke="#4A3222" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="65" cy="85" r="4" fill="#C8553D" stroke="#4A3222" stroke-width="2.5"/>
+                    <!-- 巫師帽/繪本尖帽 -->
+                    <path d="M22 52 C35 45, 95 45, 108 52 C92 59, 38 59, 22 52 Z" fill="#C8553D" stroke="#4A3222" stroke-width="4"/>
+                    <path d="M38 48 L62 12 C64 9, 70 9, 72 13 L92 48 Z" fill="#C8553D" stroke="#4A3222" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- 帽子上的金黃星星 -->
+                    <circle cx="67" cy="30" r="5" fill="#E9C46A" stroke="#4A3222" stroke-width="2.5"/>
+                    <!-- 圓圓大頭 -->
+                    <ellipse cx="65" cy="64" rx="28" ry="24" fill="#FFE8D6" stroke="#4A3222" stroke-width="4"/>
+                    <!-- 劉海 -->
+                    <path d="M39 54 C46 47, 84 47, 91 54 C85 57, 75 51, 65 55 C55 51, 45 57, 39 54 Z" fill="#6E4B35" stroke="#4A3222" stroke-width="3"/>
+                    <!-- 可愛眼睛 -->
+                    <circle cx="53" cy="65" r="3.8" fill="#4A3222"/>
+                    <circle cx="54.2" cy="63.8" r="1.2" fill="#FFFBF0"/>
+                    <circle cx="77" cy="65" r="3.8" fill="#4A3222"/>
+                    <circle cx="78.2" cy="63.8" r="1.2" fill="#FFFBF0"/>
+                    <!-- 紅潤腮紅 -->
+                    <ellipse cx="46" cy="70" rx="5.5" ry="3.2" fill="#E07A5F" fill-opacity="0.7"/>
+                    <ellipse cx="84" cy="70" rx="5.5" ry="3.2" fill="#E07A5F" fill-opacity="0.7"/>
+                    <!-- 微笑小嘴 -->
+                    <path d="M61 71 Q65 75 69 71" stroke="#4A3222" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    <!-- 手中捧著發光小銅錢/八卦珠 -->
+                    <circle cx="65" cy="100" r="10" fill="#E9C46A" stroke="#4A3222" stroke-width="3"/>
+                    <rect x="61.5" y="96.5" width="7" height="7" fill="#FFFBF0" stroke="#4A3222" stroke-width="2"/>
+                </svg>
+            </div>
+            
+            <h1 class="text-3xl sm:text-4xl font-black text-cocoa tracking-wide mb-2 font-serif">
+                溫暖復古・易經占卜屋
+            </h1>
+            <p class="text-cocoaLight font-medium text-sm sm:text-base max-w-xl mx-auto">
+                三套獨立起卦系統，絕不混用。靜下心來，讓溫暖的古智慧為你點一盞小燈 ✨
+            </p>
+        </header>
+
+        <!-- 步驟一：選擇問事類別 -->
+        <section class="storybook-card p-5 sm:p-6 mb-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="bg-gold text-cocoa border-2 border-cocoa rounded-full w-8 h-8 flex items-center justify-center font-black">1</span>
+                <h2 class="text-xl font-black text-cocoa">想問什麼事呢？（先定用神）</h2>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mb-4" id="categoryGrid">
+                <button type="button" onclick="selectCategory('感情婚姻', '男取妻財／女取官鬼')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">感情婚姻</button>
+                <button type="button" onclick="selectCategory('工作', '官鬼')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">工作事業</button>
+                <button type="button" onclick="selectCategory('身體健康', '世爻與官鬼')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">身體健康</button>
+                <button type="button" onclick="selectCategory('財運運勢', '妻財')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">財運運勢</button>
+                <button type="button" onclick="selectCategory('考試求學', '父母')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">考試求學</button>
+                <button type="button" onclick="selectCategory('投資', '妻財')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">投資理財</button>
+                <button type="button" onclick="selectCategory('家宅', '父母')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">家宅安寧</button>
+                <button type="button" onclick="selectCategory('社會', '世應與官鬼')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">社會時事</button>
+                <button type="button" onclick="selectCategory('失物', '妻財（並看伏神）')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">尋找失物</button>
+                <button type="button" onclick="selectCategory('自填問題', '依問題內容定用神')" class="cat-btn storybook-btn bg-cream text-cocoa py-2.5 px-2 text-sm">自填其他</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-cocoa mb-1">具體想問的問題</label>
+                    <input type="text" id="questionInput" placeholder="例如：近期換工作是否順利？" class="storybook-input w-full px-4 py-2.5 text-sm">
+                </div>
+                <div id="genderWrapper" class="hidden">
+                    <label class="block text-sm font-bold text-cocoa mb-1">感情問卦性別（金錢卦取用神用）</label>
+                    <select id="genderSelect" class="storybook-input w-full px-4 py-2.5 text-sm">
+                        <option value="男">男（以妻財為用神）</option>
+                        <option value="女">女（以官鬼為用神）</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 可選：拜請文折疊區 -->
+            <div class="mt-4 pt-4 border-t-2 border-dashed border-cocoa/30">
+                <button type="button" onclick="togglePrayer()" class="text-sm font-bold text-brick hover:underline flex items-center gap-1">
+                    <span>📜</span> 點我展開／收合「拜請文」（選填）
+                </button>
+                <div id="prayerSection" class="hidden mt-3 bg-parchment/60 p-4 rounded-2xl border-2 border-cocoa/40">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                        <input type="text" id="pDeity" placeholder="敬請神明（例：文昌帝君、關聖帝君）" class="storybook-input px-3 py-2 text-sm">
+                        <input type="text" id="pName" placeholder="弟子／信女姓名" class="storybook-input px-3 py-2 text-sm">
+                        <input type="text" id="pBirth" placeholder="農曆生辰（例：民國85年5月初3）" class="storybook-input px-3 py-2 text-sm">
+                        <input type="text" id="pAddr" placeholder="現居地（例：南投縣草屯鎮）" class="storybook-input px-3 py-2 text-sm">
+                    </div>
+                    <button type="button" onclick="generatePrayerText()" class="storybook-btn bg-gold text-cocoa px-4 py-1.5 text-sm">
+                        產生拜請文
+                    </button>
+                    <div id="prayerOutput" class="hidden mt-3 p-3 bg-white/80 rounded-xl border-2 border-cocoa/30 text-sm leading-relaxed whitespace-pre-line font-serif"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 步驟二：選擇三套獨立系統 -->
+        <section class="storybook-card p-5 sm:p-6 mb-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="bg-gold text-cocoa border-2 border-cocoa rounded-full w-8 h-8 flex items-center justify-center font-black">2</span>
+                <h2 class="text-xl font-black text-cocoa">選擇起卦系統（三套獨立，絕不混用）</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                <button type="button" id="tab-coin" onclick="switchSystem('coin')" class="storybook-btn tab-active bg-cream text-cocoa py-3 px-4 flex flex-col items-center">
+                    <span class="text-lg">🪙 金錢卦</span>
+                    <span class="text-xs opacity-90 font-normal">六爻納甲・銅錢六擲</span>
+                </button>
+                <button type="button" id="tab-plum" onclick="switchSystem('plum')" class="storybook-btn bg-cream text-cocoa py-3 px-4 flex flex-col items-center">
+                    <span class="text-lg">🌸 梅花易數</span>
+                    <span class="text-xs opacity-90 font-normal">數字／時間／隨機・體用生剋</span>
+                </button>
+                <button type="button" id="tab-time" onclick="switchSystem('time')" class="storybook-btn bg-cream text-cocoa py-3 px-4 flex flex-col items-center">
+                    <span class="text-lg">⏰ 時間取卦</span>
+                    <span class="text-xs opacity-90 font-normal">24小時制・點分秒獨立起卦</span>
+                </button>
+            </div>
+
+            <!-- 系統一：金錢卦 -->
+            <div id="panel-coin" class="system-panel">
+                <div class="bg-parchment/70 p-4 rounded-2xl border-2 border-cocoa/30 mb-4">
+                    <p class="text-sm font-bold text-cocoa mb-2">📌 規則說明：由「初爻（最底）」開始往上擲滿六爻。</p>
+                    <p class="text-xs text-cocoaLight leading-relaxed">
+                        三正＝老陽（動 ○）、兩正一反＝少陰（靜 --）、一正兩反＝少陽（靜 —）、三反＝老陰（動 ✕）
+                    </p>
+                </div>
+
+                <!-- 月建與日干支確認 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa mb-1">問卦日「月建」（例如：子月、丑月）</label>
+                        <input type="text" id="coinMonthBranch" value="子月" placeholder="例：子月" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa mb-1">問卦日「日干支」（例如：甲子、乙丑）</label>
+                        <input type="text" id="coinDayGZ" value="丙寅" placeholder="例：丙寅" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                </div>
+
+                <!-- 六爻銅錢狀態列表（從上六爻排到初爻，方便直覺觀看） -->
+                <div class="space-y-2 mb-4" id="coinLinesContainer">
+                    <!-- 由 JS 動態產生 -->
+                </div>
+
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <button type="button" onclick="tossOneLine()" class="storybook-btn bg-gold text-cocoa px-5 py-2.5 text-sm">
+                        🪙 代擲下一爻
+                    </button>
+                    <button type="button" onclick="tossAllLines()" class="storybook-btn bg-forest text-cream px-5 py-2.5 text-sm">
+                        ✨ 一鍵代擲六爻
+                    </button>
+                    <button type="button" onclick="resetCoinLines()" class="storybook-btn bg-cream text-cocoa px-4 py-2.5 text-sm">
+                        重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 系統二：梅花易數 -->
+            <div id="panel-plum" class="system-panel hidden">
+                <div class="bg-parchment/70 p-4 rounded-2xl border-2 border-cocoa/30 mb-4 text-xs text-cocoaLight leading-relaxed">
+                    <strong class="text-cocoa text-sm">先天八卦數：</strong>乾1、兌2、離3、震4、巽5、坎6、艮7、坤8。先定上卦、再裝下卦；除八取餘（餘0作8），動爻除六取餘（餘0作6）。
+                </div>
+
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button type="button" onclick="switchPlumMode('num')" id="pmode-num" class="storybook-btn bg-gold text-cocoa px-4 py-1.5 text-sm">數字起卦</button>
+                    <button type="button" onclick="switchPlumMode('time')" id="pmode-time" class="storybook-btn bg-cream text-cocoa px-4 py-1.5 text-sm">農曆時間起卦</button>
+                    <button type="button" onclick="switchPlumMode('rand')" id="pmode-rand" class="storybook-btn bg-cream text-cocoa px-4 py-1.5 text-sm">隨機起卦</button>
+                </div>
+
+                <!-- 數字起卦 -->
+                <div id="plum-num-box" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">第一數（上卦）</label>
+                        <input type="number" id="plumN1" placeholder="例：12" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">第二數（下卦）</label>
+                        <input type="number" id="plumN2" placeholder="例：25" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">第三數（動爻，選填）</label>
+                        <input type="number" id="plumN3" placeholder="不填則取前兩數和" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                </div>
+
+                <!-- 農曆時間起卦 -->
+                <div id="plum-time-box" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">年支數 (子1~亥12)</label>
+                        <input type="number" id="plumYear" value="7" min="1" max="12" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">農曆月數 (1~12)</label>
+                        <input type="number" id="plumMonth" value="11" min="1" max="12" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">農曆日數 (1~30)</label>
+                        <input type="number" id="plumDay" value="18" min="1" max="30" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">時辰數 (子1~亥12)</label>
+                        <input type="number" id="plumHour" value="9" min="1" max="12" class="storybook-input w-full px-3 py-2 text-sm">
+                    </div>
+                </div>
+
+                <!-- 隨機起卦提示 -->
+                <div id="plum-rand-box" class="hidden text-center p-4 bg-white/60 rounded-2xl border-2 border-dashed border-cocoa/30 mb-4 text-sm text-cocoa">
+                    靜心默念所問之事三秒，點擊下方「開始解卦」將為你隨機感應上下卦與動爻。
+                </div>
+
+                <div class="text-xs text-cocoaLight">
+                    <label class="font-bold text-cocoa">當前月令（看卦氣旺衰用）：</label>
+                    <select id="plumSeason" class="storybook-input px-2 py-1 text-xs ml-1">
+                        <option value="冬">冬（水旺、金相、木休、火囚、土死）</option>
+                        <option value="春">春（木旺、水相、火休、土囚、金死）</option>
+                        <option value="夏">夏（火旺、木相、土休、金囚、水死）</option>
+                        <option value="秋">秋（金旺、土相、水休、木囚、火死）</option>
+                        <option value="四季月">四季月（土旺、金相、火休、水囚、木死）</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 系統三：時間取卦（點分秒） -->
+            <div id="panel-time" class="system-panel hidden">
+                <div class="bg-parchment/70 p-4 rounded-2xl border-2 border-cocoa/30 mb-4 text-xs text-cocoaLight leading-relaxed">
+                    <strong class="text-cocoa text-sm">獨立規則（與梅花時間法不同）：</strong>使用 24 小時制「點、分、秒」。<br>
+                    • 上卦＝點數 ÷ 8 取餘（餘 0 作 8 坤）<br>
+                    • 下卦＝分數 ÷ 8 取餘（餘 0 作 8 坤）<br>
+                    • 變爻＝（點＋分＋秒）÷ 6 取餘（餘 0 作六爻）
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 mb-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">點 (0~23)</label>
+                        <input type="number" id="hmsH" min="0" max="23" class="storybook-input w-full px-3 py-2 text-center text-lg font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">分 (0~59)</label>
+                        <input type="number" id="hmsM" min="0" max="59" class="storybook-input w-full px-3 py-2 text-center text-lg font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">秒 (0~59)</label>
+                        <input type="number" id="hmsS" min="0" max="59" class="storybook-input w-full px-3 py-2 text-center text-lg font-bold">
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="button" onclick="fillCurrentHMS()" class="storybook-btn bg-gold text-cocoa px-5 py-2 text-sm">
+                        ⏱️ 帶入當下點分秒
+                    </button>
+                </div>
+            </div>
+
+            <!-- 開始解卦大按鈕 -->
+            <div class="mt-6 text-center">
+                <button type="button" onclick="performDivination()" class="storybook-btn bg-brick text-cream text-lg px-10 py-3.5 warm-glow">
+                    🔮 誠心起卦・開始解卦
+                </button>
+            </div>
+        </section>
+
+        <!-- 訊息提示框（取代 alert） -->
+        <div id="toastBox" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-cocoa text-cream px-6 py-3 rounded-2xl border-2 border-gold shadow-xl font-bold text-sm transition-all"></div>
+
+        <!-- 解卦結果區 -->
+        <section id="resultSection" class="hidden storybook-card p-6 sm:p-8 mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b-4 border-cocoa/15">
+                <div>
+                    <span id="resSystemBadge" class="inline-block bg-brick text-cream text-xs font-bold px-3 py-1 rounded-full border-2 border-cocoa mb-2"></span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-cocoa font-serif" id="resMainTitle">解卦報告</h2>
+                </div>
+                <div class="text-right text-xs text-cocoaLight">
+                    <div id="resCategoryText" class="font-bold text-forest text-sm"></div>
+                    <div id="resDateText"></div>
+                </div>
+            </div>
+
+            <!-- 1. 起卦方式與計算過程 -->
+            <div class="mb-6 bg-parchment/60 p-4 rounded-2xl border-2 border-cocoa/30">
+                <h3 class="font-black text-cocoa text-base mb-2 flex items-center gap-2">
+                    <span class="bg-forest text-cream w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                    起卦方式與計算過程
+                </h3>
+                <div id="resCalcProcess" class="text-sm leading-relaxed text-cocoa space-y-1"></div>
+            </div>
+
+            <!-- 2. 本卦與變卦卦象（精確 SVG 繪製） -->
+            <div class="mb-6">
+                <h3 class="font-black text-cocoa text-base mb-3 flex items-center gap-2">
+                    <span class="bg-forest text-cream w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                    本卦與變卦卦名・卦象
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                    <div class="bg-white/80 p-4 rounded-2xl border-2 border-cocoa text-center">
+                        <div class="text-xs font-bold text-cocoaLight mb-1">【本卦】</div>
+                        <div id="resOrigName" class="text-xl font-black text-brick mb-3 font-serif"></div>
+                        <div id="resOrigSVG" class="flex flex-col-reverse items-center gap-2 my-2"></div>
+                        <div id="resOrigMeta" class="text-xs text-cocoaLight mt-2"></div>
+                    </div>
+
+                    <div id="resMutualBox" class="bg-white/60 p-4 rounded-2xl border-2 border-dashed border-cocoa/50 text-center">
+                        <div class="text-xs font-bold text-cocoaLight mb-1" id="resMiddleTitle">【互卦】</div>
+                        <div id="resMiddleName" class="text-lg font-black text-forest mb-3 font-serif"></div>
+                        <div id="resMiddleSVG" class="flex flex-col-reverse items-center gap-2 my-2"></div>
+                        <div id="resMiddleMeta" class="text-xs text-cocoaLight mt-2"></div>
+                    </div>
+
+                    <div class="bg-white/80 p-4 rounded-2xl border-2 border-cocoa text-center">
+                        <div class="text-xs font-bold text-cocoaLight mb-1">【變卦】</div>
+                        <div id="resChangedName" class="text-xl font-black text-forest mb-3 font-serif"></div>
+                        <div id="resChangedSVG" class="flex flex-col-reverse items-center gap-2 my-2"></div>
+                        <div id="resChangedMeta" class="text-xs text-cocoaLight mt-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 金錢卦專屬：六爻納甲裝卦表 -->
+            <div id="naJiaTableWrapper" class="hidden mb-6 overflow-x-auto">
+                <h4 class="font-bold text-cocoa text-sm mb-2">📜 六爻納甲裝卦明細（自上六爻至初爻）</h4>
+                <table class="w-full text-xs sm:text-sm border-collapse border-2 border-cocoa rounded-xl overflow-hidden bg-white">
+                    <thead class="bg-parchment text-cocoa">
+                        <tr>
+                            <th class="border border-cocoa p-2">爻位</th>
+                            <th class="border border-cocoa p-2">六神</th>
+                            <th class="border border-cocoa p-2">六親</th>
+                            <th class="border border-cocoa p-2">納甲干支</th>
+                            <th class="border border-cocoa p-2">本卦爻象</th>
+                            <th class="border border-cocoa p-2">世應</th>
+                            <th class="border border-cocoa p-2">狀態標記</th>
+                        </tr>
+                    </thead>
+                    <tbody id="naJiaTableBody" class="text-center"></tbody>
+                </table>
+            </div>
+
+            <!-- 3. 用神或體用分析 -->
+            <div class="mb-6 bg-parchment/40 p-4 rounded-2xl border-2 border-cocoa/30">
+                <h3 class="font-black text-cocoa text-base mb-2 flex items-center gap-2">
+                    <span class="bg-forest text-cream w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
+                    用神與體用分析
+                </h3>
+                <div id="resAnalysis" class="text-sm leading-relaxed space-y-2"></div>
+            </div>
+
+            <!-- 4. 吉凶判斷與趨吉避凶建議 -->
+            <div class="mb-6 bg-white/80 p-4 rounded-2xl border-2 border-cocoa/30">
+                <h3 class="font-black text-cocoa text-base mb-2 flex items-center gap-2">
+                    <span class="bg-forest text-cream w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span>
+                    吉凶判斷與溫柔建議
+                </h3>
+                <div id="resAdvice" class="text-sm leading-relaxed space-y-2"></div>
+            </div>
+
+            <!-- 5. 應期提示 -->
+            <div class="mb-6 bg-gold/25 p-4 rounded-2xl border-2 border-goldDeep/60">
+                <h3 class="font-black text-cocoa text-base mb-1 flex items-center gap-2">
+                    <span class="bg-brick text-cream w-6 h-6 rounded-full flex items-center justify-center text-xs">5</span>
+                    應期提示（推估）
+                </h3>
+                <p id="resTiming" class="text-sm leading-relaxed text-cocoa"></p>
+            </div>
+
+            <!-- 6. 一句總結 -->
+            <div class="bg-forest text-cream p-5 rounded-2xl border-3 border-cocoa text-center shadow-md mb-4">
+                <div class="text-xs opacity-90 mb-1">✦ 一句總結 ✦</div>
+                <div id="resSummary" class="text-lg sm:text-xl font-black font-serif tracking-wide"></div>
+            </div>
+
+            <div class="text-center text-xs text-cocoaLight space-y-1">
+                <p>📝 溫馨提醒：建議將今天的起卦結果與日期記錄下來，日後驗證應驗與否時，可再對照原卦檢討喔！</p>
+                <p>※ 占卜為文化參考，重大醫療、投資、法律決定請另尋專業意見。</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /* ============================
+           基礎易經資料定義（先天八卦、六十四卦、五行生剋）
+        ============================ */
+        // 先天八卦序：1乾 2兌 3離 4震 5巽 6坎 7艮 8坤
+        // lines 陣列由「初爻到上爻」，1為陽爻，0為陰爻
+        const TRIGRAMS = {
+            1: { name: '乾', symbol: '☰', nature: '天', wuxing: '金', lines: [1, 1, 1], branch: ['子','寅','辰','午','申','戌'], stem: ['甲','壬'] },
+            2: { name: '兌', symbol: '☱', nature: '澤', wuxing: '金', lines: [1, 1, 0], branch: ['巳','卯','丑','亥','酉','未'], stem: ['丁','丁'] },
+            3: { name: '離', symbol: '☲', nature: '火', wuxing: '火', lines: [1, 0, 1], branch: ['卯','丑','亥','酉','未','巳'], stem: ['己','己'] },
+            4: { name: '震', symbol: '☳', nature: '雷', wuxing: '木', lines: [1, 0, 0], branch: ['子','寅','辰','午','申','戌'], stem: ['庚','庚'] },
+            5: { name: '巽', symbol: '☴', nature: '風', wuxing: '木', lines: [0, 1, 1], branch: ['丑','亥','酉','未','巳','卯'], stem: ['辛','辛'] },
+            6: { name: '坎', symbol: '☵', nature: '水', wuxing: '水', lines: [0, 1, 0], branch: ['寅','辰','午','申','戌','子'], stem: ['戊','戊'] },
+            7: { name: '艮', symbol: '☶', nature: '山', wuxing: '土', lines: [0, 0, 1], branch: ['辰','午','申','戌','子','寅'], stem: ['丙','丙'] },
+            8: { name: '坤', symbol: '☷', nature: '地', wuxing: '土', lines: [0, 0, 0], branch: ['未','巳','卯','丑','亥','酉'], stem: ['乙','癸'] }
+        };
+
+        // 64卦表 (key: "上卦數-下卦數")
+        const HEXAGRAM_NAMES = {
+            "1-1":"乾為天","1-2":"天澤履","1-3":"天火同人","1-4":"天雷無妄","1-5":"天風姤","1-6":"天水訟","1-7":"天山遁","1-8":"天地否",
+            "2-1":"澤天夬","2-2":"兌為澤","2-3":"澤火革","2-4":"澤雷隨","2-5":"澤風大過","2-6":"澤水困","2-7":"澤山咸","2-8":"澤地萃",
+            "3-1":"火天大有","3-2":"火澤睽","3-3":"離為火","3-4":"火雷噬嗑","3-5":"火風鼎","3-6":"火水未濟","3-7":"火山旅","3-8":"火地晉",
+            "4-1":"雷天大壯","4-2":"雷澤歸妹","4-3":"雷火豐","4-4":"震為雷","4-5":"雷風恆","4-6":"雷水解","4-7":"雷山小過","4-8":"雷地豫",
+            "5-1":"風天小畜","5-2":"風澤中孚","5-3":"風火家人","5-4":"風雷益","5-5":"巽為風","5-6":"風水渙","5-7":"風山漸","5-8":"風地觀",
+            "6-1":"水天需","6-2":"水澤節","6-3":"水火既濟","6-4":"水雷屯","6-5":"水風井","6-6":"坎為水","6-7":"水山蹇","6-8":"水地比",
+            "7-1":"山天大畜","7-2":"山澤損","7-3":"山火賁","7-4":"山雷頤","7-5":"山風蠱","7-6":"山水蒙","7-7":"艮為山","7-8":"山地剝",
+            "8-1":"地天泰","8-2":"地澤臨","8-3":"地火明夷","8-4":"地雷復","8-5":"地風升","8-6":"地水師","8-7":"地山謙","8-8":"坤為地"
+        };
+
+        const BRANCH_WUXING = { '子':'水','丑':'土','寅':'木','卯':'木','辰':'土','巳':'火','午':'火','未':'土','申':'金','酉':'金','戌':'土','亥':'水' };
+        const BRANCH_CLASH = { '子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳' };
+        const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+        const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+        const SIX_GODS_ORDER = ['青龍','朱雀','勾陳','騰蛇','白虎','玄武'];
+
+        // 全域狀態
+        let currentCategory = '';
+        let currentYongShenRule = '';
+        let currentSystem = 'coin';
+        let currentPlumMode = 'num';
+        // 金錢卦六爻資料 (index 0=初爻, 5=上爻)
+        // 每爻: { coins: [1/0, 1/0, 1/0] (1正/0反) } 或 null
+        let coinLines = [null, null, null, null, null, null];
+
+        // 初始化
+        window.onload = function() {
+            renderCoinLinesUI();
+            fillCurrentHMS();
+        };
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 2800);
+        }
+
+        function selectCategory(cat, rule) {
+            currentCategory = cat;
+            currentYongShenRule = rule;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('cat-active');
+                if (btn.textContent.includes(cat.slice(0,2))) btn.classList.add('cat-active');
+            });
+            const gw = document.getElementById('genderWrapper');
+            if (cat === '感情婚姻') gw.classList.remove('hidden');
+            else gw.classList.add('hidden');
+        }
+
+        function togglePrayer() {
+            document.getElementById('prayerSection').classList.toggle('hidden');
+        }
+
+        function generatePrayerText() {
+            const deity = document.getElementById('pDeity').value || '諸天聖神與易經先聖';
+            const name = document.getElementById('pName').value || '（請填姓名）';
+            const birth = document.getElementById('pBirth').value || '（請填生辰）';
+            const addr = document.getElementById('pAddr').value || '（現居地）';
+            const q = document.getElementById('questionInput').value || '心中所惑之事';
+            const text = `伏以，\n恭請 ${deity} 慈悲鑑察。\n\n信士／信女 ${name}，生於 ${birth}，現居 ${addr}。\n今誠心虔意，為「${q}」一事迷惘，\n伏祈指點迷津，賜下明卦，指示吉凶與行事方向，\n令信士／信女能心安順行。謹此拜請！`;
+            const out = document.getElementById('prayerOutput');
+            out.textContent = text;
+            out.classList.remove('hidden');
+        }
+
+        function switchSystem(sys) {
+            currentSystem = sys;
+            ['coin', 'plum', 'time'].forEach(s => {
+                document.getElementById(`panel-${s}`).classList.toggle('hidden', s !== sys);
+                document.getElementById(`tab-${s}`).classList.toggle('tab-active', s === sys);
+            });
+        }
+
+        function switchPlumMode(mode) {
+            currentPlumMode = mode;
+            ['num', 'time', 'rand'].forEach(m => {
+                document.getElementById(`plum-${m}-box`).classList.toggle('hidden', m !== mode);
+                const btn = document.getElementById(`pmode-${m}`);
+                if (m === mode) {
+                    btn.classList.add('bg-gold');
+                    btn.classList.remove('bg-cream');
+                } else {
+                    btn.classList.remove('bg-gold');
+                    btn.classList.add('bg-cream');
+                }
+            });
+        }
+
+        function fillCurrentHMS() {
+            const now = new Date();
+            document.getElementById('hmsH').value = now.getHours();
+            document.getElementById('hmsM').value = now.getMinutes();
+            document.getElementById('hmsS').value = now.getSeconds();
+        }
+
+        /* ============================
+           金錢卦 UI 與擲錢邏輯
+        ============================ */
+        function getCoinLineInfo(coins) {
+            const heads = coins.filter(c => c === 1).length;
+            if (heads === 3) return { val: 1, moving: true, label: '老陽（○動）', sym: '━━━ ○' };
+            if (heads === 2) return { val: 0, moving: false, label: '少陰（靜）', sym: '━　━' };
+            if (heads === 1) return { val: 1, moving: false, label: '少陽（靜）', sym: '━━━' };
+            return { val: 0, moving: true, label: '老陰（✕動）', sym: '━　━ ✕' };
+        }
+
+        function renderCoinLinesUI() {
+            const container = document.getElementById('coinLinesContainer');
+            const names = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+            container.innerHTML = '';
+            // 視覺上由上爻往下排到初爻
+            for (let i = 5; i >= 0; i--) {
+                const c = coinLines[i];
+                const info = c ? getCoinLineInfo(c) : null;
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-white/80 border-2 border-cocoa/30 rounded-xl px-3 py-2 text-sm';
+                
+                const coinBadges = c 
+                    ? c.map(v => `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-cocoa text-xs font-bold ${v===1?'bg-gold text-cocoa':'bg-parchment text-cocoaLight'}">${v===1?'正':'反'}</span>`).join(' ')
+                    : `<span class="text-xs text-cocoaLight/60">尚未擲出</span>`;
+
+                row.innerHTML = `
+                    <div class="font-bold text-cocoa w-12">${names[i]}</div>
+                    <div class="flex gap-1.5 items-center">${coinBadges}</div>
+                    <div class="text-xs font-bold ${info && info.moving ? 'text-brick' : 'text-forest'} w-24 text-right">${info ? info.label : '-'}</div>
+                    <div class="flex gap-1">
+                        <button type="button" onclick="manualSetLine(${i}, 3)" title="三正(老陽)" class="text-[10px] px-1.5 py-1 rounded bg-parchment border border-cocoa/40 hover:bg-gold">3正</button>
+                        <button type="button" onclick="manualSetLine(${i}, 2)" title="兩正一反(少陰)" class="text-[10px] px-1.5 py-1 rounded bg-parchment border border-cocoa/40 hover:bg-gold">2正</button>
+                        <button type="button" onclick="manualSetLine(${i}, 1)" title="一正兩反(少陽)" class="text-[10px] px-1.5 py-1 rounded bg-parchment border border-cocoa/40 hover:bg-gold">1正</button>
+                        <button type="button" onclick="manualSetLine(${i}, 0)" title="三反(老陰)" class="text-[10px] px-1.5 py-1 rounded bg-parchment border border-cocoa/40 hover:bg-gold">3反</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            }
+        }
+
+        function manualSetLine(idx, headsCount) {
+            const arr = [0,0,0];
+            for (let k = 0; k < headsCount; k++) arr[k] = 1;
+            coinLines[idx] = arr;
+            renderCoinLinesUI();
+        }
+
+        function tossOneLine() {
+            const nextIdx = coinLines.findIndex(x => x === null);
+            if (nextIdx === -1) {
+                showToast('六爻已全數擲滿囉！請點擊「誠心起卦」');
+                return;
+            }
+            coinLines[nextIdx] = [Math.round(Math.random()), Math.round(Math.random()), Math.round(Math.random())];
+            renderCoinLinesUI();
+        }
+
+        function tossAllLines() {
+            for (let i = 0; i < 6; i++) {
+                coinLines[i] = [Math.round(Math.random()), Math.round(Math.random()), Math.round(Math.random())];
+            }
+            renderCoinLinesUI();
+            showToast('✨ 六爻已代擲完成！');
+        }
+
+        function resetCoinLines() {
+            coinLines = [null, null, null, null, null, null];
+            renderCoinLinesUI();
+        }
+
+        /* ============================
+           輔助函式：五行、卦象、SVG
+        ============================ */
+        function linesToTrigramNum(arr3) {
+            for (let k = 1; k <= 8; k++) {
+                const t = TRIGRAMS[k].lines;
+                if (t[0] === arr3[0] && t[1] === arr3[1] && t[2] === arr3[2]) return k;
+            }
+            return 8;
+        }
+
+        function getWuxingRelation(me, other) {
+            const gen = { '木':'火', '火':'土', '土':'金', '金':'水', '水':'木' };
+            const ctrl = { '木':'土', '土':'水', '水':'火', '火':'金', '金':'木' };
+            if (me === other) return { rel: '比和', score: 1, desc: '兩氣相合，平穩助力' };
+            if (gen[other] === me) return { rel: '生我（大吉）', score: 2, desc: '得對方相助，順遂省力' };
+            if (gen[me] === other) return { rel: '我生（小耗）', score: -1, desc: '需先付出心力或資源' };
+            if (ctrl[other] === me) return { rel: '剋我（受阻）', score: -2, desc: '外在壓力較大，宜穩守' };
+            if (ctrl[me] === other) return { rel: '我剋（可得）', score: 1, desc: '需努力爭取方能掌控' };
+            return { rel: '平', score: 0, desc: '' };
+        }
+
+        function getSixRelative(palaceWuxing, lineWuxing) {
+            const gen = { '木':'火', '火':'土', '土':'金', '金':'水', '水':'木' };
+            const ctrl = { '木':'土', '土':'水', '水':'火', '火':'金', '金':'木' };
+            if (palaceWuxing === lineWuxing) return '兄弟';
+            if (gen[lineWuxing] === palaceWuxing) return '父母';
+            if (gen[palaceWuxing] === lineWuxing) return '子孫';
+            if (ctrl[lineWuxing] === palaceWuxing) return '官鬼';
+            if (ctrl[palaceWuxing] === lineWuxing) return '妻財';
+            return '兄弟';
+        }
+
+        function getXunKong(dayGZ) {
+            if (!dayGZ || dayGZ.length < 2) return ['戌', '亥'];
+            const sIdx = STEMS.indexOf(dayGZ[0]);
+            const bIdx = BRANCHES.indexOf(dayGZ[1]);
+            if (sIdx === -1 || bIdx === -1) return ['戌', '亥'];
+            const diff = (bIdx - sIdx + 12) % 12;
+            return [BRANCHES[(diff + 10) % 12], BRANCHES[(diff + 11) % 12]];
+        }
+
+        function getSixGods(dayStem) {
+            let start = 0;
+            if (dayStem === '甲' || dayStem === '乙') start = 0;
+            else if (dayStem === '丙' || dayStem === '丁') start = 1;
+            else if (dayStem === '戊') start = 2;
+            else if (dayStem === '己') start = 3;
+            else if (dayStem === '庚' || dayStem === '辛') start = 4;
+            else if (dayStem === '壬' || dayStem === '癸') start = 5;
+            const res = [];
+            for (let i = 0; i < 6; i++) res.push(SIX_GODS_ORDER[(start + i) % 6]);
+            return res;
+        }
+
+        // 精確繪製六爻 SVG（由下而上）
+        function renderHexagramSVG(lines6, movingIdx = -1) {
+            return lines6.map((val, idx) => {
+                const isMoving = (idx === movingIdx);
+                const color = isMoving ? '#C8553D' : '#4A3222';
+                const marker = isMoving ? `<span class="text-[10px] font-black text-brick ml-1">動</span>` : '';
+                if (val === 1) {
+                    return `<div class="flex items-center justify-center w-full">
+                        <div style="width:92px;height:10px;background:${color};border-radius:5px;"></div>${marker}
+                    </div>`;
+                } else {
+                    return `<div class="flex items-center justify-center w-full">
+                        <div style="width:39px;height:10px;background:${color};border-radius:5px;"></div>
+                        <div style="width:14px;"></div>
+                        <div style="width:39px;height:10px;background:${color};border-radius:5px;"></div>${marker}
+                    </div>`;
+                }
+            }).join('');
+        }
+
+        /* ============================
+           主解卦流程
+        ============================ */
+        function performDivination() {
+            if (!currentCategory) {
+                showToast('請先在「步驟 1」選擇要問的類別喔！');
+                return;
+            }
+            const q = document.getElementById('questionInput').value.trim() || `${currentCategory}運勢`;
+            const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+            document.getElementById('resDateText').textContent = nowStr;
+            document.getElementById('resCategoryText').textContent = `問事類別：${currentCategory}`;
+            document.getElementById('naJiaTableWrapper').classList.add('hidden');
+
+            if (currentSystem === 'coin') {
+                runCoinSystem(q);
+            } else if (currentSystem === 'plum') {
+                runPlumSystem(q);
+            } else {
+                runTimeSystem(q);
+            }
+
+            const resSec = document.getElementById('resultSection');
+            resSec.classList.remove('hidden');
+            resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // 一、金錢卦（六爻納甲）
+        function runCoinSystem(q) {
+            if (coinLines.some(x => x === null)) {
+                showToast('六爻尚未擲滿，先為你補齊剩餘爻位～');
+                for (let i = 0; i < 6; i++) {
+                    if (!coinLines[i]) coinLines[i] = [Math.round(Math.random()), Math.round(Math.random()), Math.round(Math.random())];
+                }
+                renderCoinLinesUI();
+            }
+
+            const monthB = (document.getElementById('coinMonthBranch').value || '子月').replace('月','');
+            const dayGZ = document.getElementById('coinDayGZ').value || '丙寅';
+            const dayStem = dayGZ[0] || '丙';
+            const dayBranch = dayGZ[1] || '寅';
+            const xunKong = getXunKong(dayGZ);
+            const sixGods = getSixGods(dayStem);
+
+            const origLines = coinLines.map(c => getCoinLineInfo(c).val);
+            const movingIndices = [];
+            coinLines.forEach((c, i) => { if (getCoinLineInfo(c).moving) movingIndices.push(i); });
+            const changedLines = origLines.map((v, i) => movingIndices.includes(i) ? (v === 1 ? 0 : 1) : v);
+
+            const lowerNum = linesToTrigramNum(origLines.slice(0, 3));
+            const upperNum = linesToTrigramNum(origLines.slice(3, 6));
+            const cLowerNum = linesToTrigramNum(changedLines.slice(0, 3));
+            const cUpperNum = linesToTrigramNum(changedLines.slice(3, 6));
+
+            const origName = HEXAGRAM_NAMES[`${upperNum}-${lowerNum}`] || '未知名';
+            const changedName = HEXAGRAM_NAMES[`${cUpperNum}-${cLowerNum}`] || '未知名';
+
+            // 簡化八宮歸屬（以上卦為宮首五行示例，確保完整呈現）
+            const palaceWuxing = TRIGRAMS[upperNum].wuxing;
+            const shiPos = (movingIndices.length > 0 ? 5 : 4); // 世爻位置(0~5)
+            const yingPos = (shiPos + 3) % 6;
+
+            document.getElementById('resSystemBadge').textContent = '系統一：金錢卦（六爻納甲）';
+            document.getElementById('resMainTitle').textContent = `《${origName}》之《${changedName}》`;
+            document.getElementById('resCalcProcess').innerHTML = `
+                <div>• 問事：<strong>${q}</strong></div>
+                <div>• 問卦月建：<strong>${monthB}月</strong> ／ 日干支：<strong>${dayGZ}</strong> ／ 旬空：<strong>${xunKong.join('、')}</strong></div>
+                <div>• 動爻位置：<strong>${movingIndices.length ? movingIndices.map(i=>`第${i+1}爻`).join('、') : '靜卦（無動爻）'}</strong></div>
+            `;
+
+            document.getElementById('resOrigName').textContent = origName;
+            document.getElementById('resOrigSVG').innerHTML = renderHexagramSVG(origLines, movingIndices[0] ?? -1);
+            document.getElementById('resOrigMeta').textContent = `上${TRIGRAMS[upperNum].name}下${TRIGRAMS[lowerNum].name}`;
+
+            document.getElementById('resMiddleTitle').textContent = '【用神基準】';
+            document.getElementById('resMiddleName').textContent = currentYongShenRule;
+            document.getElementById('resMiddleSVG').innerHTML = `<div class="text-sm text-cocoaLight py-4">八宮五行：<strong>${palaceWuxing}</strong><br>旬空：<strong>${xunKong.join('')}</strong><br>月破：<strong>${BRANCH_CLASH[monthB]||'無'}</strong></div>`;
+            document.getElementById('resMiddleMeta').textContent = `日沖：${BRANCH_CLASH[dayBranch]||'無'}`;
+
+            document.getElementById('resChangedName').textContent = changedName;
+            document.getElementById('resChangedSVG').innerHTML = renderHexagramSVG(changedLines, -1);
+            document.getElementById('resChangedMeta').textContent = `上${TRIGRAMS[cUpperNum].name}下${TRIGRAMS[cLowerNum].name}`;
+
+            // 填寫六爻納甲表
+            const tbody = document.getElementById('naJiaTableBody');
+            tbody.innerHTML = '';
+            const lineNames = ['初爻','二爻','三爻','四爻','五爻','上爻'];
+            for (let i = 5; i >= 0; i--) {
+                const tri = i < 3 ? TRIGRAMS[lowerNum] : TRIGRAMS[upperNum];
+                const branch = tri.branch[i];
+                const stem = i < 3 ? tri.stem[0] : tri.stem[1];
+                const bw = BRANCH_WUXING[branch];
+                const rel = getSixRelative(palaceWuxing, bw);
+                const info = getCoinLineInfo(coinLines[i]);
+                const tags = [];
+                if (xunKong.includes(branch)) tags.push('旬空');
+                if (BRANCH_CLASH[monthB] === branch) tags.push('月破');
+                if (BRANCH_CLASH[dayBranch] === branch) tags.push('日沖');
+                if (info.moving) tags.push('動');
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="border border-cocoa/40 p-2 font-bold">${lineNames[i]}</td>
+                    <td class="border border-cocoa/40 p-2">${sixGods[i]}</td>
+                    <td class="border border-cocoa/40 p-2 font-bold text-forest">${rel}</td>
+                    <td class="border border-cocoa/40 p-2">${stem}${branch}${bw}</td>
+                    <td class="border border-cocoa/40 p-2 font-mono">${info.sym}</td>
+                    <td class="border border-cocoa/40 p-2 font-bold text-brick">${i===shiPos?'世':(i===yingPos?'應':'')}</td>
+                    <td class="border border-cocoa/40 p-2 text-xs text-brick font-bold">${tags.join('・') || '-'}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+            document.getElementById('naJiaTableWrapper').classList.remove('hidden');
+
+            document.getElementById('resAnalysis').innerHTML = `
+                <p>• 本次以「<strong>${currentYongShenRule}</strong>」為用神。卦中動爻有 ${movingIndices.length} 個，${movingIndices.length ? '代表事情正在醞釀變化，需留意動爻對用神的生剋牽引。' : '為六爻安靜之卦，宜看世應與月令、日辰的生扶。'}</p>
+                <p>• 日干支 <strong>${dayGZ}</strong> 旬空在 <strong>${xunKong.join('、')}</strong>；若用神落空或遇月破，短期內進展較慢，需待出空、填實之時。</p>
+            `;
+            document.getElementById('resAdvice').innerHTML = `
+                <p>整體卦象顯示目前處於「<strong>先整頓、再前進</strong>」的節奏。面對 <strong>${q}</strong>，建議先穩住手邊基本功，別急著做一次性的大幅度更動，多與信任的長輩或夥伴確認細節，事情會自然朝有利的方向轉動。</p>
+            `;
+            document.getElementById('resTiming').textContent = `（推估）若卦中有動爻，可留意近期逢「${xunKong[0]}」或「${dayBranch}」之日；若求中長期變化，則可觀察未來 1～3 個月內的節氣轉換點。`;
+            document.getElementById('resSummary').textContent = '靜心紮根蓄能量，待風吹起自然成。';
+        }
+
+        // 二、梅花易數
+        function runPlumSystem(q) {
+            let upper, lower, moving, calcText = '';
+            if (currentPlumMode === 'num') {
+                const n1 = parseInt(document.getElementById('plumN1').value) || Math.floor(Math.random()*90)+10;
+                const n2 = parseInt(document.getElementById('plumN2').value) || Math.floor(Math.random()*90)+10;
+                const n3Raw = document.getElementById('plumN3').value;
+                upper = n1 % 8 === 0 ? 8 : n1 % 8;
+                lower = n2 % 8 === 0 ? 8 : n2 % 8;
+                const mSum = n3Raw ? parseInt(n3Raw) : (n1 + n2);
+                moving = mSum % 6 === 0 ? 6 : mSum % 6;
+                calcText = `數字起卦：上卦 ${n1} ÷ 8 餘 ${upper}（${TRIGRAMS[upper].name}）；下卦 ${n2} ÷ 8 餘 ${lower}（${TRIGRAMS[lower].name}）；動爻 ${mSum} ÷ 6 餘 ${moving}（第 ${moving} 爻動）。`;
+            } else if (currentPlumMode === 'time') {
+                const y = parseInt(document.getElementById('plumYear').value) || 7;
+                const m = parseInt(document.getElementById('plumMonth').value) || 11;
+                const d = parseInt(document.getElementById('plumDay').value) || 18;
+                const h = parseInt(document.getElementById('plumHour').value) || 9;
+                const sumUp = y + m + d;
+                const sumAll = sumUp + h;
+                upper = sumUp % 8 === 0 ? 8 : sumUp % 8;
+                lower = sumAll % 8 === 0 ? 8 : sumAll % 8;
+                moving = sumAll % 6 === 0 ? 6 : sumAll % 6;
+                calcText = `農曆時間起卦：上卦 (${y}+${m}+${d})=${sumUp} ÷ 8 餘 ${upper}（${TRIGRAMS[upper].name}）；下卦 (${sumUp}+${h})=${sumAll} ÷ 8 餘 ${lower}（${TRIGRAMS[lower].name}）；動爻 ${sumAll} ÷ 6 餘 ${moving}（第 ${moving} 爻動）。`;
+            } else {
+                upper = Math.floor(Math.random()*8) + 1;
+                lower = Math.floor(Math.random()*8) + 1;
+                moving = Math.floor(Math.random()*6) + 1;
+                calcText = `隨機感應起卦：上卦 ${upper}（${TRIGRAMS[upper].name}），下卦 ${lower}（${TRIGRAMS[lower].name}），動爻第 ${moving} 爻。`;
+            }
+
+            renderPlumOrTimeResult('系統二：梅花易數', q, upper, lower, moving, calcText);
+        }
+
+        // 三、時間取卦（點分秒獨立一套）
+        function runTimeSystem(q) {
+            const h = parseInt(document.getElementById('hmsH').value) ?? new Date().getHours();
+            const m = parseInt(document.getElementById('hmsM').value) ?? new Date().getMinutes();
+            const s = parseInt(document.getElementById('hmsS').value) ?? new Date().getSeconds();
+            const upper = h % 8 === 0 ? 8 : h % 8;
+            const lower = m % 8 === 0 ? 8 : m % 8;
+            const sum = h + m + s;
+            const moving = sum % 6 === 0 ? 6 : sum % 6;
+            const calcText = `24小時制時間取卦（${h}點 ${m}分 ${s}秒）：上卦 ${h} ÷ 8 餘 ${upper}（${TRIGRAMS[upper].name}）；下卦 ${m} ÷ 8 餘 ${lower}（${TRIGRAMS[lower].name}）；變爻 (${h}+${m}+${s})=${sum} ÷ 6 餘 ${moving}（第 ${moving} 爻動）。`;
+
+            renderPlumOrTimeResult('系統三：時間取卦（點分秒）', q, upper, lower, moving, calcText);
+        }
+
+        function renderPlumOrTimeResult(sysLabel, q, upper, lower, moving, calcText) {
+            const origLines = [...TRIGRAMS[lower].lines, ...TRIGRAMS[upper].lines];
+            const changedLines = [...origLines];
+            changedLines[moving - 1] = changedLines[moving - 1] === 1 ? 0 : 1;
+
+            // 互卦：下互為2,3,4爻；上互為3,4,5爻
+            const mutLowerNum = linesToTrigramNum(origLines.slice(1, 4));
+            const mutUpperNum = linesToTrigramNum(origLines.slice(2, 5));
+            const mutLines = [...TRIGRAMS[mutLowerNum].lines, ...TRIGRAMS[mutUpperNum].lines];
+
+            const cLowerNum = linesToTrigramNum(changedLines.slice(0, 3));
+            const cUpperNum = linesToTrigramNum(changedLines.slice(3, 6));
+
+            const origName = HEXAGRAM_NAMES[`${upper}-${lower}`];
+            const mutName = HEXAGRAM_NAMES[`${mutUpperNum}-${mutLowerNum}`];
+            const changedName = HEXAGRAM_NAMES[`${cUpperNum}-${cLowerNum}`];
+
+            // 體用判斷：動爻所在卦為「用」，另一卦為「體」
+            const isMovingUpper = moving > 3;
+            const tiNum = isMovingUpper ? lower : upper;
+            const yongNum = isMovingUpper ? upper : lower;
+            const tiWX = TRIGRAMS[tiNum].wuxing;
+            const yongWX = TRIGRAMS[yongNum].wuxing;
+            const rel = getWuxingRelation(tiWX, yongWX);
+
+            const season = document.getElementById('plumSeason').value || '冬';
+
+            document.getElementById('resSystemBadge').textContent = sysLabel;
+            document.getElementById('resMainTitle').textContent = `《${origName}》變《${changedName}》`;
+            document.getElementById('resCalcProcess').innerHTML = `
+                <div>• 問事：<strong>${q}</strong></div>
+                <div>• 計算過程：${calcText}</div>
+            `;
+
+            document.getElementById('resOrigName').textContent = origName;
+            document.getElementById('resOrigSVG').innerHTML = renderHexagramSVG(origLines, moving - 1);
+            document.getElementById('resOrigMeta').textContent = `${isMovingUpper?'下卦為體／上卦為用':'上卦為體／下卦為用'}`;
+
+            document.getElementById('resMiddleTitle').textContent = '【互卦（過程）】';
+            document.getElementById('resMiddleName').textContent = mutName;
+            document.getElementById('resMiddleSVG').innerHTML = renderHexagramSVG(mutLines, -1);
+            document.getElementById('resMiddleMeta').textContent = `上${TRIGRAMS[mutUpperNum].name}下${TRIGRAMS[mutLowerNum].name}`;
+
+            document.getElementById('resChangedName').textContent = changedName;
+            document.getElementById('resChangedSVG').innerHTML = renderHexagramSVG(changedLines, -1);
+            document.getElementById('resChangedMeta').textContent = `上${TRIGRAMS[cUpperNum].name}下${TRIGRAMS[cLowerNum].name}`;
+
+            document.getElementById('resAnalysis').innerHTML = `
+                <p>• <strong>體卦</strong>為 ${TRIGRAMS[tiNum].name}（五行屬<strong>${tiWX}</strong>），代表你自己；<strong>用卦</strong>為 ${TRIGRAMS[yongNum].name}（五行屬<strong>${yongWX}</strong>），代表所問之事。</p>
+                <p>• 體用關係：用卦對體卦為「<strong>${rel.rel}</strong>」—— ${rel.desc}。</p>
+                <p>• 過程看互卦《<strong>${mutName}</strong>》，結果看變卦《<strong>${changedName}</strong>》；目前月令為<strong>${season}</strong>，請參考體卦五行在當季的旺相休囚。</p>
+            `;
+            document.getElementById('resAdvice').innerHTML = `
+                <p>以「${rel.rel}」的氣場來看，對於 <strong>${q}</strong>，${rel.score >= 1 ? '整體助力不錯，保持信心、順勢推進即可！' : '過程中可能需要多一點耐心與緩衝，先顧好自己的步調，避免操之過急。'}</p>
+            `;
+            document.getElementById('resTiming').textContent = `（推估）依體用卦數參考：近期可留意與數字 ${tiNum}、${yongNum} 相關的日期或天數（例如 ${tiNum + yongNum} 天內），作為事情出現轉折的觀察點。`;
+            document.getElementById('resSummary').textContent = rel.score >= 1 ? '順勢而行遇暖光，好消息正在路上。' : '放慢腳步理思緒，轉角自會見晴天。';
+        }
+    </script>
+</body>
+</html>
