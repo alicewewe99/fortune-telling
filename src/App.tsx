@@ -3,6 +3,8 @@ import { BookOpen } from 'lucide-react';
 import { MascotSvg } from './components/MascotSvg';
 import { IChingPanel } from './components/IChingPanel';
 import { WeeklyFortunePanel } from './components/WeeklyFortunePanel';
+import { DailyFortunePanel } from './components/DailyFortunePanel';
+import { YueLaoDestinyPanel } from './components/YueLaoDestinyPanel';
 import { TempleLotPanel } from './components/TempleLotPanel';
 import { TarotPanel } from './components/TarotPanel';
 import { RomanceAngelPanel } from './components/RomanceAngelPanel';
@@ -16,7 +18,9 @@ const HISTORY_KEY = 'warm-retro-oracle-history-v1';
 
 const NAV_MODES: { key: DivinationMode; label: string; subtitle: string }[] = [
   { key: 'iching', label: '易經占卜', subtitle: '金錢・梅花・時間' },
+  { key: 'daily', label: '每日運勢', subtitle: '早午晚・幸運指南' },
   { key: 'weekly', label: '一週運勢', subtitle: '七日流轉節奏' },
+  { key: 'yuelao', label: '姻緣詳細分析', subtitle: '月老五合一總盤' },
   { key: 'jiazi', label: '六十甲子靈籤', subtitle: '東港鎮海宮・60籤' },
   { key: 'tarot', label: '塔羅牌', subtitle: '78張・正逆位' },
   { key: 'romance', label: '浪漫天使卡', subtitle: '44張・中文指引' },
@@ -133,23 +137,23 @@ export default function App() {
             溫暖復古・占卜屋
           </h1>
           <p className="text-cocoa-light font-medium text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            收錄易經三套獨立起卦、一週運勢占卜、東港鎮海宮六十甲子靈籤、78張塔羅牌、44張浪漫天使指引卡與245張彩虹指引卡。靜下心來，為今天的自己點一盞暖燈。
+            收錄易經三套獨立起卦、每日與一週運勢、日月潭龍鳳宮月老五合一姻緣分析、東港鎮海宮六十甲子靈籤、78張塔羅牌、44張浪漫天使指引卡與245張彩虹指引卡。靜下心來，為今天的自己點一盞暖燈。
           </p>
         </header>
 
-        {/* Main 6-Mode Navigation Switcher */}
+        {/* Main 8-Mode Navigation Switcher */}
         <nav
           aria-label="選擇占卜方式"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-7"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7"
         >
           {NAV_MODES.map((item) => {
             const active = mode === item.key;
             const activeClass =
-              item.key === 'jiazi'
+              item.key === 'jiazi' || item.key === 'yuelao'
                 ? 'bg-vermilion text-cream'
                 : item.key === 'romance'
                   ? 'bg-rose-dust text-white'
-                  : item.key === 'rainbow'
+                  : item.key === 'rainbow' || item.key === 'daily'
                     ? 'bg-forest text-cream'
                     : 'bg-brick text-cream';
             return (
@@ -175,8 +179,14 @@ export default function App() {
           {mode === 'iching' && (
             <IChingPanel onToast={showToast} onSaveHistory={saveHistory} />
           )}
+          {mode === 'daily' && (
+            <DailyFortunePanel onToast={showToast} onSaveHistory={saveHistory} />
+          )}
           {mode === 'weekly' && (
             <WeeklyFortunePanel onToast={showToast} onSaveHistory={saveHistory} />
+          )}
+          {mode === 'yuelao' && (
+            <YueLaoDestinyPanel onToast={showToast} onSaveHistory={saveHistory} />
           )}
           {mode === 'jiazi' && (
             <TempleLotPanel onToast={showToast} onSaveHistory={saveHistory} />

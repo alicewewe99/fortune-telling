@@ -1,6 +1,8 @@
 export type DivinationMode =
   | 'iching'
+  | 'daily'
   | 'weekly'
+  | 'yuelao'
   | 'jiazi'
   | 'tarot'
   | 'romance'
